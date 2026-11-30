@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+:root {
+  --forest-green: #24543A;
+  --leaf-green: #79A95B;
+  --tomato-red: #D94B45;
+  --eggplant-purple: #80518D;
+  --potato-gold: #E6C77A;
+  --botanical-cream: #F4F1E7;
+  --ink-dark: #1A2E22;
+  --ink-muted: #52685B;
+}
+
+@layer base {
+  html, body {
+    background-color: var(--botanical-cream);
+    color: var(--ink-dark);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
