@@ -32,7 +32,7 @@ export const ImageUploadField: React.FC<Props> = ({
   return (
     <div className={`border-2 border-dashed ${accentBorderClass} rounded-2xl p-3.5 bg-[#F4F1E7]/50 space-y-3`}>
       {imagePreview ? (
-        <div className="relative flex justify-center">
+        <div className="relative flex min-h-10 justify-center">
           <img
             src={imagePreview}
             alt="Pratinjau Foto"
@@ -54,26 +54,26 @@ export const ImageUploadField: React.FC<Props> = ({
       )}
 
       <div className="grid grid-cols-2 gap-2">
-        <label className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-[#24543A] text-white text-xs font-semibold cursor-pointer hover:bg-[#1C422D] transition-colors">
+        <label className="relative overflow-hidden flex items-center justify-center gap-1.5 min-h-11 py-2 px-2 rounded-xl text-center focus-within:ring-2 focus-within:ring-offset-2 focus-within:ring-[#24543A] bg-[#24543A] text-white text-xs font-semibold cursor-pointer hover:bg-[#1C422D] transition-colors">
           <Camera className="w-4 h-4 text-[#E6C77A]" />
-          <span>Ambil Foto</span>
+          <span>Ambil foto</span>
           <input
             type="file"
             accept="image/*"
             capture="environment"
             onChange={handleFileChange}
-            className="hidden"
+            className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
           />
         </label>
 
-        <label className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-white border border-[#24543A]/30 text-[#24543A] text-xs font-semibold cursor-pointer hover:bg-[#24543A]/5 transition-colors">
+        <label className="relative overflow-hidden flex items-center justify-center gap-1.5 min-h-11 py-2 px-2 rounded-xl text-center focus-within:ring-2 focus-within:ring-offset-2 focus-within:ring-[#24543A] bg-white border border-[#24543A]/30 text-[#24543A] text-xs font-semibold cursor-pointer hover:bg-[#24543A]/5 transition-colors">
           <ImagePlus className="w-4 h-4 text-[#79A95B]" />
-          <span>Dari Galeri</span>
+          <span>Unggah dari galeri</span>
           <input
             type="file"
-            accept="image/*"
+            accept="image/jpeg,image/png,image/webp,image/gif,image/avif,image/heic,image/heif,image/bmp,image/tiff,image/svg+xml,.heic,.heif"
             onChange={handleFileChange}
-            className="hidden"
+            className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
           />
         </label>
       </div>
