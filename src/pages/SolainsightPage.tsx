@@ -63,14 +63,14 @@ export const SolainsightPage: React.FC<Props> = ({ store }) => {
 
       {/* FR-083 & FR-084: Ringkasan KPI */}
       <div className="grid grid-cols-2 gap-3">
-        <div className="bg-white rounded-2xl p-4 border border-[#E2DDD0]">
+        <div className="glass-panel rounded-2xl p-4 border">
           <p className="text-[11px] text-[#52685B]">Plot / Tanaman Dipantau</p>
           <p className="text-2xl font-extrabold text-[#24543A] mt-0.5">{activePlantsCount}</p>
           <p className="text-[10px] text-[#79A95B] font-semibold mt-0.5">
             {store.growthRecords.length} catatan pertumbuhan
           </p>
         </div>
-        <div className="bg-white rounded-2xl p-4 border border-[#E2DDD0]">
+        <div className="glass-panel rounded-2xl p-4 border">
           <p className="text-[11px] text-[#52685B]">Total Hasil Panen</p>
           <p className="text-2xl font-extrabold text-[#24543A] mt-0.5">{totalHarvestKg.toFixed(1)} kg</p>
           <p className="text-[10px] text-[#80518D] font-semibold mt-0.5">
@@ -80,7 +80,7 @@ export const SolainsightPage: React.FC<Props> = ({ store }) => {
       </div>
 
       {/* FR-093: Ringkasan evaluasi budidaya */}
-      <div className="bg-[#24543A] text-white rounded-2xl p-4 space-y-1.5">
+      <div className="glass-forest bg-[#24543A] text-white rounded-2xl p-4 space-y-1.5">
         <p className="text-xs font-bold text-[#E6C77A]">Evaluasi Ringkas Budidaya</p>
         <p className="text-xs text-white/90 leading-relaxed">
           {store.growthRecords.length === 0 && store.harvestRecords.length === 0
@@ -96,7 +96,7 @@ export const SolainsightPage: React.FC<Props> = ({ store }) => {
       </div>
 
       {/* FR-085 & FR-088: Grafik perkembangan tanaman */}
-      <div className="bg-white rounded-2xl p-4 border border-[#E2DDD0] space-y-2.5">
+      <div className="glass-panel rounded-2xl p-4 border space-y-2.5">
         <h2 className="text-xs font-bold uppercase tracking-wider text-[#24543A] flex items-center gap-1.5">
           <TrendingUp className="w-4 h-4 text-[#79A95B]" /> Grafik Perkembangan Tanaman (cm)
         </h2>
@@ -109,7 +109,7 @@ export const SolainsightPage: React.FC<Props> = ({ store }) => {
       </div>
 
       {/* FR-087 & FR-089: Grafik hasil panen berdasarkan tanaman */}
-      <div className="bg-white rounded-2xl p-4 border border-[#E2DDD0] space-y-3">
+      <div className="glass-panel rounded-2xl p-4 border space-y-3">
         <h2 className="text-xs font-bold uppercase tracking-wider text-[#24543A] flex items-center gap-1.5">
           <BarChart3 className="w-4 h-4 text-[#E6C77A]" /> Hasil Panen per Komoditas (kg)
         </h2>
@@ -121,7 +121,7 @@ export const SolainsightPage: React.FC<Props> = ({ store }) => {
       </div>
 
       {/* FR-090: Riwayat SOLASEED */}
-      <div className="bg-white rounded-2xl p-4 border border-[#E2DDD0] space-y-2">
+      <div className="glass-panel rounded-2xl p-4 border space-y-2">
         <h2 className="text-xs font-bold uppercase tracking-wider text-[#24543A] flex items-center gap-1.5">
           <Sprout className="w-4 h-4 text-[#79A95B]" /> Riwayat Analisis SOLASEED ({store.seedAnalyses.length})
         </h2>
@@ -142,7 +142,7 @@ export const SolainsightPage: React.FC<Props> = ({ store }) => {
       </div>
 
       {/* FR-091: Riwayat SOLASOIL */}
-      <div className="bg-white rounded-2xl p-4 border border-[#E2DDD0] space-y-2">
+      <div className="glass-panel rounded-2xl p-4 border space-y-2">
         <h2 className="text-xs font-bold uppercase tracking-wider text-[#24543A] flex items-center gap-1.5">
           <FlaskConical className="w-4 h-4 text-[#80518D]" /> Riwayat Analisis SOLASOIL ({store.soilAnalyses.length})
         </h2>
@@ -163,7 +163,7 @@ export const SolainsightPage: React.FC<Props> = ({ store }) => {
       </div>
 
       {/* FR-092: Riwayat SOLACARE */}
-      <div className="bg-white rounded-2xl p-4 border border-[#E2DDD0] space-y-2">
+      <div className="glass-panel rounded-2xl p-4 border space-y-2">
         <h2 className="text-xs font-bold uppercase tracking-wider text-[#24543A] flex items-center gap-1.5">
           <HeartPulse className="w-4 h-4 text-[#D94B45]" /> Riwayat SOLACARE ({store.healthRecords.length})
         </h2>
@@ -184,7 +184,7 @@ export const SolainsightPage: React.FC<Props> = ({ store }) => {
       </div>
 
       {/* FR-086: Riwayat aktivitas budidaya */}
-      <div className="bg-white rounded-2xl p-4 border border-[#E2DDD0] space-y-2">
+      <div className="glass-panel rounded-2xl p-4 border space-y-2">
         <h2 className="text-xs font-bold uppercase tracking-wider text-[#24543A]">
           Log Aktivitas Budidaya ({activityLog.length})
         </h2>

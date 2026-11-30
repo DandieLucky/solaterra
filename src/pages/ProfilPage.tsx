@@ -55,8 +55,8 @@ export const ProfilPage: React.FC<Props> = ({
       </div>
 
       {/* Ringkasan Profil (FR-105) */}
-      <div className="bg-white rounded-2xl p-4 border border-[#E2DDD0] flex items-center gap-3.5">
-        <div className="w-14 h-14 rounded-2xl bg-[#24543A] text-white flex items-center justify-center shrink-0">
+      <div className="glass-panel rounded-2xl p-4 border flex items-center gap-3.5">
+        <div className="glass-forest w-14 h-14 rounded-2xl bg-[#24543A] text-white flex items-center justify-center shrink-0">
           <User className="w-7 h-7 text-[#E6C77A]" />
         </div>
         <div className="min-w-0">
@@ -69,7 +69,7 @@ export const ProfilPage: React.FC<Props> = ({
       </div>
 
       {/* Form Ubah Profil & Pengaturan (FR-106..109) */}
-      <form onSubmit={handleSubmit} className="bg-white rounded-2xl p-4 border border-[#E2DDD0] space-y-3.5">
+      <form onSubmit={handleSubmit} className="glass-panel rounded-2xl p-4 border space-y-3.5">
         <h3 className="text-xs font-bold uppercase tracking-wider text-[#24543A] flex items-center gap-1.5">
           <Settings className="w-4 h-4" /> Informasi Profil & Pengaturan
         </h3>
@@ -178,7 +178,7 @@ export const ProfilPage: React.FC<Props> = ({
       </form>
 
       {/* Reset Data Lokal & Versi Aplikasi (FR-110) */}
-      <div className="bg-white rounded-2xl p-4 border border-[#E2DDD0] space-y-3">
+      <div className="glass-panel rounded-2xl p-4 border space-y-3">
         <button
           type="button"
           onClick={() => {

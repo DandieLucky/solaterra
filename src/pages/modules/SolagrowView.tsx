@@ -87,7 +87,7 @@ export const SolagrowView: React.FC<Props> = ({
 
   return (
     <div className="space-y-4">
-      <form onSubmit={handleSubmit} className="bg-white rounded-2xl p-4 border border-[#E2DDD0] space-y-3.5">
+      <form onSubmit={handleSubmit} className="glass-panel rounded-2xl p-4 border space-y-3.5">
         <div>
           <h3 className="font-bold text-base text-[#24543A]">SOLAGROW — Monitoring Pertumbuhan</h3>
           <p className="text-xs text-[#52685B] mt-0.5">
@@ -213,7 +213,7 @@ export const SolagrowView: React.FC<Props> = ({
       </form>
 
       {/* Grafik Perkembangan */}
-      <div className="bg-white rounded-2xl p-4 border border-[#E2DDD0] space-y-2">
+      <div className="glass-panel rounded-2xl p-4 border space-y-2">
         <h4 className="font-bold text-xs text-[#24543A] uppercase tracking-wider flex items-center gap-1.5">
           <Sprout className="w-4 h-4 text-[#79A95B]" /> Grafik Tinggi Tanaman (cm)
         </h4>
@@ -226,7 +226,7 @@ export const SolagrowView: React.FC<Props> = ({
       </div>
 
       {/* Riwayat Pengukuran */}
-      <div className="bg-white rounded-2xl p-4 border border-[#E2DDD0] space-y-2.5">
+      <div className="glass-panel rounded-2xl p-4 border space-y-2.5">
         <h4 className="font-bold text-xs text-[#24543A] uppercase tracking-wider">
           Riwayat Pengukuran ({records.length})
         </h4>

@@ -99,7 +99,7 @@ export const SolaspaceView: React.FC<Props> = ({ userId, history, onSaveCalculat
 
   return (
     <div className="space-y-4">
-      <form onSubmit={handleCalculate} className="bg-white rounded-2xl p-4 border border-[#E2DDD0] space-y-3.5">
+      <form onSubmit={handleCalculate} className="glass-panel rounded-2xl p-4 border space-y-3.5">
         <div>
           <h3 className="font-bold text-base text-[#24543A]">SOLASPACE — Kalkulator Kapasitas Lahan</h3>
           <p className="text-xs text-[#52685B] mt-0.5">
@@ -201,7 +201,7 @@ export const SolaspaceView: React.FC<Props> = ({ userId, history, onSaveCalculat
       </form>
 
       {calcResult && (
-        <div className="bg-white rounded-2xl p-4 border border-[#79A95B] space-y-3 shadow-sm">
+        <div className="glass-panel rounded-2xl p-4 border border-[#79A95B] space-y-3 shadow-sm">
           <div className="flex items-center justify-between">
             <h4 className="font-bold text-sm text-[#24543A] flex items-center gap-1.5">
               <Ruler className="w-4 h-4" /> Hasil Perhitungan (Estimasi)
@@ -269,7 +269,7 @@ export const SolaspaceView: React.FC<Props> = ({ userId, history, onSaveCalculat
       )}
 
       {history.length > 0 && (
-        <div className="bg-white rounded-2xl p-4 border border-[#E2DDD0] space-y-2">
+        <div className="glass-panel rounded-2xl p-4 border space-y-2">
           <h4 className="font-bold text-xs text-[#24543A] uppercase tracking-wider">
             Riwayat Perhitungan Lahan ({history.length})
           </h4>

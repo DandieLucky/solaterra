@@ -105,7 +105,7 @@ export const SolacareView: React.FC<Props> = ({
 
   return (
     <div className="space-y-4">
-      <div className="bg-white rounded-2xl p-4 border border-[#E2DDD0] space-y-3.5">
+      <div className="glass-panel rounded-2xl p-4 border space-y-3.5">
         <div>
           <h3 className="font-bold text-base text-[#24543A]">SOLACARE — Analisis Kesehatan Tanaman</h3>
           <p className="text-xs text-[#52685B] mt-0.5">
@@ -226,7 +226,7 @@ export const SolacareView: React.FC<Props> = ({
       </div>
 
       {result && (
-        <div className="bg-white rounded-2xl p-4 border border-[#D94B45]/60 space-y-3 shadow-sm">
+        <div className="glass-panel rounded-2xl p-4 border border-[#D94B45]/60 space-y-3 shadow-sm">
           <div className="flex items-start justify-between gap-2">
             <div>
               <span className="text-[10px] font-semibold uppercase tracking-wider text-[#52685B]">
@@ -286,7 +286,7 @@ export const SolacareView: React.FC<Props> = ({
       )}
 
       {history.length > 0 && (
-        <div className="bg-white rounded-2xl p-4 border border-[#E2DDD0] space-y-2">
+        <div className="glass-panel rounded-2xl p-4 border space-y-2">
           <h4 className="font-bold text-xs text-[#24543A] uppercase tracking-wider">
             Riwayat SOLACARE ({history.length})
           </h4>

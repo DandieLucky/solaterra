@@ -38,7 +38,7 @@ export const SolaclimateView: React.FC<Props> = ({
 
   return (
     <div className="space-y-4">
-      <div className="bg-white rounded-2xl p-4 border border-[#E2DDD0] space-y-3.5">
+      <div className="glass-panel rounded-2xl p-4 border space-y-3.5">
         <div className="flex items-center justify-between">
           <div>
             <h3 className="font-bold text-base text-[#24543A]">SOLACLIMATE — Informasi Iklim</h3>
@@ -78,7 +78,7 @@ export const SolaclimateView: React.FC<Props> = ({
         </div>
 
         {weather && (
-          <div className="rounded-2xl bg-gradient-to-br from-[#24543A] to-[#357050] text-white p-4 space-y-3">
+          <div className="glass-forest rounded-2xl bg-gradient-to-br from-[#24543A] to-[#357050] text-white p-4 space-y-3">
             <div className="flex items-center justify-between">
               <span className="text-xs font-medium text-white/90">{weather.location}</span>
               <span
@@ -128,7 +128,7 @@ export const SolaclimateView: React.FC<Props> = ({
       </div>
 
       {weather && (
-        <div className="bg-white rounded-2xl p-4 border border-[#E2DDD0] space-y-2.5">
+        <div className="glass-panel rounded-2xl p-4 border space-y-2.5">
           <h4 className="font-bold text-xs text-[#24543A] uppercase tracking-wider">
             Rekomendasi Aktivitas Budidaya
           </h4>

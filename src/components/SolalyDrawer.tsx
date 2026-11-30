@@ -76,9 +76,9 @@ export const SolalyDrawer: React.FC<Props> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex justify-center bg-black/40 backdrop-blur-[2px]">
-      <div className="w-full max-w-[480px] h-full bg-[#F4F1E7] flex flex-col shadow-2xl">
+      <div className="glass-drawer w-full max-w-[480px] h-full bg-[#F4F1E7] flex flex-col shadow-2xl">
         {/* Header */}
-        <div className="bg-[#24543A] text-white px-4 py-3.5 flex items-center justify-between">
+        <div className="glass-forest bg-[#24543A] text-white px-4 py-3.5 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <div className="w-9 h-9 rounded-full bg-[#79A95B]/30 flex items-center justify-center">
               <Bot className="w-5 h-5 text-[#E6C77A]" />
@@ -113,7 +113,7 @@ export const SolalyDrawer: React.FC<Props> = ({
         {/* Messages */}
         <div className="flex-1 overflow-y-auto p-4 space-y-4">
           {conversations.length === 0 ? (
-            <div className="bg-white rounded-2xl p-4 border border-[#E2DDD0] space-y-3">
+            <div className="glass-panel rounded-2xl p-4 border space-y-3">
               <p className="text-sm font-semibold text-[#24543A]">
                 Halo! Saya SOLALY, pendamping budidaya Solanaceae Anda.
               </p>
@@ -141,12 +141,12 @@ export const SolalyDrawer: React.FC<Props> = ({
             conversations.map((item) => (
               <div key={item.conversation_id} className="space-y-2.5">
                 <div className="flex justify-end">
-                  <div className="max-w-[82%] bg-[#24543A] text-white rounded-2xl rounded-tr-sm px-3.5 py-2.5 text-xs leading-relaxed shadow-sm">
+                  <div className="glass-forest max-w-[82%] bg-[#24543A] text-white rounded-2xl rounded-tr-sm px-3.5 py-2.5 text-xs leading-relaxed shadow-sm">
                     {item.message}
                   </div>
                 </div>
                 <div className="flex justify-start">
-                  <div className="max-w-[88%] bg-white text-[#1A2E22] rounded-2xl rounded-tl-sm px-3.5 py-3 text-xs leading-relaxed border border-[#E2DDD0] shadow-sm whitespace-pre-line">
+                  <div className="max-w-[88%] glass-panel text-[#1A2E22] rounded-2xl rounded-tl-sm px-3.5 py-3 text-xs leading-relaxed border shadow-sm whitespace-pre-line">
                     {renderFormattedText(item.response)}
                     <div className="mt-2 pt-1.5 border-t border-[#F4F1E7] flex items-center justify-between text-[10px] text-[#52685B]">
                       <span>{item.source_mode}</span>
@@ -165,7 +165,7 @@ export const SolalyDrawer: React.FC<Props> = ({
 
           {loading && (
             <div className="flex justify-start">
-              <div className="bg-white rounded-2xl px-4 py-3 border border-[#E2DDD0] flex items-center gap-2 text-xs text-[#52685B]">
+              <div className="glass-panel rounded-2xl px-4 py-3 border flex items-center gap-2 text-xs text-[#52685B]">
                 <span className="w-2 h-2 rounded-full bg-[#79A95B] animate-bounce" />
                 <span className="w-2 h-2 rounded-full bg-[#79A95B] animate-bounce [animation-delay:150ms]" />
                 <span className="w-2 h-2 rounded-full bg-[#79A95B] animate-bounce [animation-delay:300ms]" />
@@ -189,7 +189,7 @@ export const SolalyDrawer: React.FC<Props> = ({
             e.preventDefault();
             handleSubmit();
           }}
-          className="p-3 bg-white border-t border-[#E2DDD0] flex items-center gap-2"
+          className="glass-compose p-3 bg-white border-t border-[#E2DDD0] flex items-center gap-2"
         >
           <input
             type="text"

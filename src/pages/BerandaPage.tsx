@@ -1,9 +1,8 @@
 import React from 'react';
+import { GlassHomeHeader } from '../components/GlassHomeHeader';
 import {
   Bell,
-  Bot,
   Calculator,
-  CloudSun,
   FlaskConical,
   HeartPulse,
   PackageCheck,
@@ -73,98 +72,31 @@ export const BerandaPage: React.FC<Props> = ({
 
   return (
     <div className="space-y-4">
-      {/* FR-001: Identitas SOLATERRA */}
-      <div className="bg-gradient-to-br from-[#24543A] via-[#2C6446] to-[#3A7B56] rounded-3xl p-5 text-white shadow-md">
-        <div className="flex items-start justify-between">
-          <div>
-            <span className="text-[10px] font-bold uppercase tracking-widest text-[#E6C77A]">
-              Smart Agriculture • Solanaceae
-            </span>
-            <h1 className="text-xl font-extrabold tracking-tight mt-0.5">SOLATERRA</h1>
-            <p className="text-xs text-white/85 mt-0.5">Smart Agriculture, Better Cultivation.</p>
-          </div>
-          <button
-            type="button"
-            onClick={onOpenSolaly}
-            className="flex items-center gap-1.5 bg-[#E6C77A] text-[#1A2E22] px-3 py-1.5 rounded-full text-xs font-bold shadow-sm hover:brightness-95"
-          >
-            <Bot className="w-3.5 h-3.5" /> Tanya SOLALY
-          </button>
-        </div>
-
-        {/* FR-003 & FR-004: Jumlah tanaman dipantau & ringkasan hasil panen */}
-        <div className="grid grid-cols-2 gap-2.5 mt-4">
-          <button
-            type="button"
-            onClick={() => onNavigateTab('budidaya')}
-            className="bg-white/12 hover:bg-white/18 rounded-2xl p-3 text-left transition-colors"
-          >
-            <p className="text-[11px] text-white/80">Tanaman Dipantau</p>
-            <p className="text-xl font-bold mt-0.5">{monitoredCount} Plot</p>
-            <p className="text-[10px] text-[#E6C77A] mt-0.5">
-              {store.growthRecords.length} catatan tumbuh
-            </p>
-          </button>
-          <button
-            type="button"
-            onClick={() => onNavigateTab('solainsight')}
-            className="bg-white/12 hover:bg-white/18 rounded-2xl p-3 text-left transition-colors"
-          >
-            <p className="text-[11px] text-white/80">Total Hasil Panen</p>
-            <p className="text-xl font-bold mt-0.5">{totalHarvestKg.toFixed(1)} kg</p>
-            <p className="text-[10px] text-[#E6C77A] mt-0.5">
-              {store.harvestRecords.length} entri panen
-            </p>
-          </button>
-        </div>
-      </div>
-
-      {/* FR-002: Ringkasan kondisi cuaca */}
-      <button
-        type="button"
-        onClick={() => onOpenModule('solaclimate')}
-        className="w-full bg-white rounded-2xl p-4 border border-[#E2DDD0] flex items-center justify-between text-left hover:border-[#79A95B] transition-colors"
-      >
-        <div className="flex items-center gap-3">
-          <div className="w-11 h-11 rounded-2xl bg-[#79A95B]/15 flex items-center justify-center text-[#24543A]">
-            <CloudSun className="w-6 h-6" />
-          </div>
-          <div>
-            <div className="flex items-center gap-2">
-              <p className="text-xs font-bold text-[#1A2E22]">
-                {weather ? weather.location : store.user.location}
-              </p>
-              <span
-                className={`text-[9px] font-bold px-2 py-0.5 rounded-full ${
-                  weather?.is_live
-                    ? 'bg-[#79A95B]/20 text-[#24543A]'
-                    : 'bg-[#E6C77A]/40 text-[#5E450A]'
-                }`}
-              >
-                {weather ? weather.data_source : 'Ketuk untuk muat'}
-              </span>
-            </div>
-            <p className="text-xs text-[#52685B] mt-0.5">
-              {weather
-                ? `${weather.temperature}°C • Kelembapan ${weather.humidity}% • ${weather.weather_condition}`
-                : 'Buka SOLACLIMATE untuk melihat suhu & rekomendasi iklim'}
-            </p>
-          </div>
-        </div>
-      </button>
+      <GlassHomeHeader
+        weather={weather}
+        location={store.user.location}
+        plots={monitoredCount}
+        growthRecords={store.growthRecords.length}
+        harvestKg={totalHarvestKg}
+        harvestRecords={store.harvestRecords.length}
+        onWeather={() => onOpenModule('solaclimate')}
+        onPlots={() => onNavigateTab('budidaya')}
+        onHarvest={() => onNavigateTab('solainsight')}
+        onChat={onOpenSolaly}
+      />
 
       {/* FR-005: Shortcut fitur utama */}
-      <div className="space-y-2">
+      <div className="home-shortcuts space-y-2">
         <div className="flex items-center justify-between px-0.5">
           <h2 className="text-xs font-bold uppercase tracking-wider text-[#24543A]">
-            Fitur Utama Budidaya
+            Fitur budidaya
           </h2>
           <button
             type="button"
             onClick={() => onNavigateTab('budidaya')}
             className="text-xs font-semibold text-[#79A95B]"
           >
-            Semua →
+            Lihat semua
           </button>
         </div>
         <div className="grid grid-cols-3 gap-2.5">
@@ -175,7 +107,7 @@ export const BerandaPage: React.FC<Props> = ({
                 key={sc.id}
                 type="button"
                 onClick={() => onOpenModule(sc.id)}
-                className="bg-white rounded-2xl p-3 border border-[#E2DDD0] flex flex-col items-start gap-2 hover:border-[#24543A] transition-colors text-left"
+                className="glass-panel rounded-2xl p-3 border flex flex-col items-start gap-2 hover:border-[#24543A] transition-colors text-left"
               >
                 <div className={`w-9 h-9 rounded-xl flex items-center justify-center ${sc.color}`}>
                   <Icon className="w-4 h-4" />
@@ -192,7 +124,7 @@ export const BerandaPage: React.FC<Props> = ({
 
       {/* FR-007: Informasi atau notifikasi penting */}
       {store.settings.notificationsEnabled && (
-        <div className="bg-[#E6C77A]/20 border border-[#E6C77A] rounded-2xl p-3.5 flex items-start gap-2.5">
+        <div className="home-notice bg-[#E6C77A]/20 border border-[#E6C77A] rounded-2xl p-3.5 flex items-start gap-2.5">
           <Bell className="w-4 h-4 text-[#8E650D] shrink-0 mt-0.5" />
           <div className="text-xs text-[#5E450A] space-y-0.5">
             <p className="font-bold">Info Budidaya Solanaceae</p>
@@ -206,7 +138,7 @@ export const BerandaPage: React.FC<Props> = ({
       )}
 
       {/* FR-006: Aktivitas budidaya terbaru */}
-      <div className="bg-white rounded-2xl p-4 border border-[#E2DDD0] space-y-2.5">
+      <div className="home-activity glass-panel rounded-2xl p-4 border space-y-2.5">
         <h2 className="text-xs font-bold uppercase tracking-wider text-[#24543A]">
           Aktivitas Budidaya Terbaru
         </h2>

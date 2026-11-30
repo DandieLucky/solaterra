@@ -25,6 +25,7 @@ export const BottomNav: React.FC<Props> = ({ activeTab, onSelectTab }) => {
           return (
             <button
               key={item.id}
+              aria-current={active ? 'page' : undefined}
               onClick={() => onSelectTab(item.id)}
               className={`flex flex-col items-center justify-center py-1.5 rounded-xl transition-colors ${
                 active

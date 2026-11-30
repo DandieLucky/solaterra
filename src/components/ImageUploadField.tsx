@@ -30,7 +30,7 @@ export const ImageUploadField: React.FC<Props> = ({
   };
 
   return (
-    <div className={`border-2 border-dashed ${accentBorderClass} rounded-2xl p-3.5 bg-[#F4F1E7]/50 space-y-3`}>
+    <div className={`glass-upload border-2 border-dashed ${accentBorderClass} rounded-2xl p-3.5 bg-[#F4F1E7]/50 space-y-3`}>
       {imagePreview ? (
         <div className="relative flex min-h-10 justify-center">
           <img

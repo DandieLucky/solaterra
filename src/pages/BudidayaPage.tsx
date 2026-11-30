@@ -207,7 +207,7 @@ export const BudidayaPage: React.FC<Props> = (props) => {
       </div>
 
       {/* Daftar Plot Budidaya Aktif (FR-026 & FR-027) */}
-      <div className="bg-white rounded-2xl p-4 border border-[#E2DDD0] space-y-2.5">
+      <div className="glass-panel rounded-2xl p-4 border space-y-2.5">
         <div className="flex items-center justify-between">
           <h2 className="text-xs font-bold uppercase tracking-wider text-[#24543A]">
             Plot Budidaya Terhubung ({store.cultivations.length})
@@ -256,7 +256,7 @@ export const BudidayaPage: React.FC<Props> = (props) => {
               key={m.id}
               type="button"
               onClick={() => onSelectModule(m.id)}
-              className="w-full bg-white rounded-2xl p-3.5 border border-[#E2DDD0] hover:border-[#24543A] transition-colors flex items-center gap-3.5 text-left"
+              className="w-full glass-panel rounded-2xl p-3.5 border hover:border-[#24543A] transition-colors flex items-center gap-3.5 text-left"
             >
               <div className={`w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 ${m.color}`}>
                 <Icon className="w-5 h-5" />

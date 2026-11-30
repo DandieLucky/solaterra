@@ -66,7 +66,7 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#E8E3D5] flex justify-center">
+    <div className="glass-app min-h-screen flex justify-center" data-tab={activeTab}>
       {/* Mobile-first App Frame */}
       <div className="w-full max-w-[480px] min-h-screen bg-[#F4F1E7] relative shadow-xl flex flex-col">
         {/* Main Scrollable Content */}
@@ -185,7 +185,7 @@ export function App() {
           type="button"
           onClick={() => setSolalyOpen(true)}
           aria-label="Buka Asisten AI SOLALY"
-          className="fixed bottom-20 right-[max(1rem,calc(50%-224px))] z-20 flex items-center gap-2 bg-[#24543A] text-white px-4 py-3 rounded-full shadow-lg border-2 border-[#E6C77A] hover:bg-[#1C422D] transition-transform active:scale-95"
+          className="solaly-floating fixed bottom-20 right-[max(1rem,calc(50%-224px))] z-20 flex items-center gap-2 bg-[#24543A] text-white px-4 py-3 rounded-full shadow-lg border-2 border-[#E6C77A] hover:bg-[#1C422D] transition-transform active:scale-95"
         >
           <Bot className="w-5 h-5 text-[#E6C77A]" />
           <span className="text-xs font-bold">SOLALY</span>
