@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { AlertTriangle, Camera, CheckCircle2, Sparkles, Upload } from 'lucide-react';
+import { AlertTriangle, CheckCircle2, Sparkles, Upload } from 'lucide-react';
+import { ImageUploadField } from '../../components/ImageUploadField';
 import { PLANTS_BY_ID, PLANTS_CATALOG } from '../../data/plants';
 import { PlantId, SeedAnalysis, SeedGrade } from '../../types/solaterra';
 import { generateId } from '../../utils/storage';
@@ -24,18 +25,10 @@ export const SolaseedView: React.FC<Props> = ({
   const [result, setResult] = useState<SeedAnalysis | null>(null);
   const [savedNotice, setSavedNotice] = useState(false);
 
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      if (typeof reader.result === 'string') {
-        setImagePreview(reader.result);
-        setResult(null);
-        setSavedNotice(false);
-      }
-    };
-    reader.readAsDataURL(file);
+  const handleImageSelected = (dataUrl: string) => {
+    setImagePreview(dataUrl);
+    setResult(null);
+    setSavedNotice(false);
   };
 
   const handleAnalyze = async () => {
@@ -145,30 +138,13 @@ export const SolaseedView: React.FC<Props> = ({
         {/* FR-029: Ambil atau unggah foto bibit */}
         <div className="space-y-1.5">
           <label className="text-xs font-semibold text-[#1A2E22]">2. Unggah / Ambil Foto Bibit</label>
-          <label className="flex flex-col items-center justify-center border-2 border-dashed border-[#79A95B]/60 rounded-2xl p-4 bg-[#F4F1E7]/50 cursor-pointer hover:bg-[#F4F1E7] transition-colors">
-            {imagePreview ? (
-              <img
-                src={imagePreview}
-                alt="Preview Bibit"
-                className="max-h-44 rounded-xl object-contain"
-              />
-            ) : (
-              <div className="flex flex-col items-center text-center py-3">
-                <div className="w-11 h-11 rounded-full bg-[#24543A]/10 flex items-center justify-center text-[#24543A] mb-2">
-                  <Camera className="w-5 h-5" />
-                </div>
-                <span className="text-xs font-semibold text-[#24543A]">Pilih Foto atau Kamera</span>
-                <span className="text-[11px] text-[#52685B] mt-0.5">Format JPG, PNG (jelas & terang)</span>
-              </div>
-            )}
-            <input
-              type="file"
-              accept="image/*"
-              capture="environment"
-              onChange={handleFileChange}
-              className="hidden"
-            />
-          </label>
+          <ImageUploadField
+            imagePreview={imagePreview}
+            onImageSelected={handleImageSelected}
+            onClear={() => { setImagePreview(''); setResult(null); }}
+            emptyHint="Ambil foto bibit langsung atau pilih dari galeri (JPG, PNG — terang & jelas)"
+            accentBorderClass="border-[#79A95B]/60"
+          />
         </div>
 
         {/* Kondisi fisik teramati */}

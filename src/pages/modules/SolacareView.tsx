@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { AlertTriangle, Camera, CheckCircle2, HeartPulse, Save } from 'lucide-react';
+import { AlertTriangle, CheckCircle2, HeartPulse, Save } from 'lucide-react';
+import { ImageUploadField } from '../../components/ImageUploadField';
 import { COMMON_SYMPTOMS, DISEASE_KNOWLEDGE_BASE } from '../../data/diseases';
 import { PLANTS_BY_ID, PLANTS_CATALOG } from '../../data/plants';
 import { Cultivation, PlantHealthRecord, PlantId } from '../../types/solaterra';
@@ -36,18 +37,10 @@ export const SolacareView: React.FC<Props> = ({
     setSavedNotice(false);
   };
 
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      if (typeof reader.result === 'string') {
-        setImagePreview(reader.result);
-        setResult(null);
-        setSavedNotice(false);
-      }
-    };
-    reader.readAsDataURL(file);
+  const handleImageSelected = (dataUrl: string) => {
+    setImagePreview(dataUrl);
+    setResult(null);
+    setSavedNotice(false);
   };
 
   const handleAnalyze = async () => {
@@ -160,17 +153,13 @@ export const SolacareView: React.FC<Props> = ({
 
         <div className="space-y-1">
           <label className="text-xs font-semibold text-[#1A2E22]">Foto Tanaman (Opsional)</label>
-          <label className="flex flex-col items-center justify-center border-2 border-dashed border-[#D94B45]/40 rounded-2xl p-3 bg-[#F4F1E7]/50 cursor-pointer">
-            {imagePreview ? (
-              <img src={imagePreview} alt="Foto Tanaman" className="max-h-36 rounded-xl object-contain" />
-            ) : (
-              <div className="flex items-center gap-2 text-xs text-[#24543A] py-2">
-                <Camera className="w-4 h-4" />
-                <span>Ambil atau Unggah Foto Bagian Terdampak</span>
-              </div>
-            )}
-            <input type="file" accept="image/*" capture="environment" onChange={handleFileChange} className="hidden" />
-          </label>
+          <ImageUploadField
+            imagePreview={imagePreview}
+            onImageSelected={handleImageSelected}
+            onClear={() => { setImagePreview(''); setResult(null); }}
+            emptyHint="Ambil foto bagian terdampak atau pilih dari galeri"
+            accentBorderClass="border-[#D94B45]/40"
+          />
         </div>
 
         <div className="space-y-1.5">
